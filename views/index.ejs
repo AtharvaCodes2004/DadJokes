@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/styles/styles.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div class="container">
+      <form action="/" id="form"  class="form"  method="POST">
+        <select name="category" id="category" class="select-form">
+          <option value="">Random</option>
+          <option value="Programming">Programming</option>
+        </select>
+        <select name="type" id="type" class="select-form">
+          <option value="single">Single</option>
+          <option value="two-part">Two-part</option>
+        </select>
+        <button type="submit">Submit</button>
+
+        <select name="flags" id="flag" class="select-form">
+          <option value="">No Flags</option>
+          <option value="nsfw">NSFW</option>
+          <option value="religious">Religious</option>
+          <option value="political">Political</option>
+          <option value="racist">Racist</option>
+          <option value="sexist">Sexist</option>
+          <option value="explicit">Explicit</option>
+        </select>
+      </form>
+
+      <section id="cards" class="cards">
+        <% if(error){ %>
+            <article class="card-item">
+                <h2 class="card-joke">
+                    <%= error%>
+                </h2>
+            </article>
+        <% } %>
+        <% if(data){ %> <% if(data.type === 'single') {%>
+        <article class="card-item">
+          <h2 class="card-joke">
+            <!-- Show single joke -->
+            <%= data.joke %>
+          </h2>
+        </article>
+        <% } else if(data.type === 'two-part') { %>
+        <article class="card-item">
+          <h2 class="card-joke"><%= data.setup %> <%= data.delivery %></h2>
+        </article>
+        <% } %>
+        <% } %>
+
+        
+      </section>
+    </div>
+  </body>
+</html>

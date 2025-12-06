@@ -1,0 +1,196 @@
+/* main.css - styles for the Dad Jokes app */
+
+/* Basic reset + sensible defaults */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root{
+  --bg: #0f1724;          /* dark navy background */
+  --card: #111827;        /* card background */
+  --muted: #94a3b8;       /* muted text */
+  --accent: #60a5fa;      /* accent / primary */
+  --accent-2: #7c3aed;    /* secondary accent */
+  --success: #10b981;
+  --danger: #ef4444;
+  --glass: rgba(255,255,255,0.03);
+  --radius: 12px;
+  --max-width: 880px;
+  --content-pad: 1.25rem;
+  --transition: 180ms cubic-bezier(.2,.9,.3,1);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Page background & centering */
+html, body {
+  height: 100%;
+  background: linear-gradient(180deg, #071025 0%, var(--bg) 100%);
+  color: #e6eef8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* App wrapper */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: 0 8px 30px rgba(2,6,23,0.65);
+  padding: 1.25rem;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Heading */
+.container > h1,
+.container h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+  color: #f1f5f9;
+  letter-spacing: -0.5px;
+}
+
+/* Form layout */
+.form {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+/* Selects & button style */
+.select-form {
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.04);
+  color: #e6eef8;
+  background-color: #0f1724;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  min-width: 140px;
+  font-size: 0.95rem;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.select-form:focus {
+  outline: none;
+  box-shadow: 0 4px 18px rgba(96,165,250,0.08);
+  border-color: rgba(96,165,250,0.9);
+}
+
+/* Primary submit button */
+.form-submit,
+button[type="submit"]{
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #042c54;
+  border: none;
+  padding: 0.55rem 0.9rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 6px 18px rgba(124,58,237,0.12);
+}
+
+.form-submit:hover,
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(124,58,237,0.16);
+}
+
+/* Cards area */
+.cards {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* Single card */
+.card-item {
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.03);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.55);
+  transition: transform var(--transition);
+}
+
+.card-item:hover {
+  transform: translateY(-4px);
+}
+
+/* Joke text */
+.card-joke {
+  color: #e6eef8;
+  font-size: 1.05rem;
+  font-weight: 600;
+  /* white-space: pre-wrap; */
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+/* Smaller metadata (type / flags) */
+.meta {
+  margin-top: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Error message style */
+.card-error {
+  background: linear-gradient(180deg, rgba(239,68,68,0.06), rgba(239,68,68,0.03));
+  border: 1px solid rgba(239,68,68,0.12);
+  color: #fee2e2;
+  padding: 0.85rem;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Small helper text */
+.helper {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .form {
+    gap: 0.5rem;
+  }
+
+  .select-form {
+    min-width: 100%;
+  }
+
+  .form-submit {
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+
+  .card-joke {
+    font-size: 1rem;
+  }
+}
+
+/* Utility */
+.hidden { display: none !important; }
+.center { text-align: center; }
+
+/* Small accessibility focus state */
+.select-form:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(96,165,250,0.14);
+  outline-offset: 2px;
+}
